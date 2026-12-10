@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.14.2](https://github.com/Arkptz/cc-mimicry/compare/v0.14.1...v0.14.2) (2026-12-10)
+
+### Bug Fixes
+
+* include v8 SDK JSON module dependency and checksums for clean image builds
+
 ## [0.14.1](https://github.com/Arkptz/cc-mimicry/compare/v0.14.0...v0.14.1) (2026-12-10)
 
 ### Bug Fixes
