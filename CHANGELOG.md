@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.14.3](https://github.com/Arkptz/cc-mimicry/compare/v0.14.2...v0.14.3) (2026-12-10)
+
+
+### Bug Fixes
+
+* migrate cpa sdk to v8.1.20 and publish verified plugin release ([b00cb28](https://github.com/Arkptz/cc-mimicry/commit/b00cb280c00471a10dbd3fa7827a3ae710c2e134))
+
 ## [0.14.2](https://github.com/Arkptz/cc-mimicry/compare/v0.14.1...v0.14.2) (2026-12-10)
 
 ### Bug Fixes
