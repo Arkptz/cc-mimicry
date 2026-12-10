@@ -8,7 +8,9 @@
 # binary at /CLIProxyAPI/CLIProxyAPI, plugins under /CLIProxyAPI/plugins/.
 #
 # Build:
-#   docker build -f Dockerfile.cpa-mimicry -t cpa-mimicry:dev .
+#   docker build -f Dockerfile.cpa-mimicry -t cpa-mimicry:dev \
+#     --build-arg CPA_REF="$(cat .cpa-version)" \
+#     --build-arg CPA_COMMIT="$(cat .cpa-commit)" .
 # Run:
 #   docker run --rm -p 8317:8317 \
 #     -v $PWD/config.yaml:/CLIProxyAPI/config.yaml:ro \
@@ -16,7 +18,8 @@
 
 ARG GO_VERSION=1.26
 ARG CPA_REPO=https://github.com/Arkptz/CLIProxyAPI.git
-ARG CPA_REF=main
+ARG CPA_REF
+ARG CPA_COMMIT
 ARG VERSION=dev
 
 # ---------------------------------------------------------------------------
@@ -25,11 +28,17 @@ ARG VERSION=dev
 FROM golang:${GO_VERSION}-bookworm AS cpa-source
 ARG CPA_REPO
 ARG CPA_REF
+ARG CPA_COMMIT
 RUN apt-get update \
     && apt-get install -y --no-install-recommends git \
     && rm -rf /var/lib/apt/lists/*
 RUN git clone --depth 1 --branch "${CPA_REF}" "${CPA_REPO}" /CLIProxyAPI \
-    && git -C /CLIProxyAPI rev-parse HEAD > /CLIProxyAPI.commit
+    && ACTUAL=$(git -C /CLIProxyAPI rev-parse HEAD) \
+    && if [ "$ACTUAL" != "${CPA_COMMIT}" ]; then \
+         printf 'FATAL: ref %s resolved to %s, expected %s\n' \
+           "${CPA_REF}" "$ACTUAL" "${CPA_COMMIT}" >&2; \
+         exit 1; \
+       fi
 
 # ---------------------------------------------------------------------------
 # Stage 2: build the CLIProxyAPI binary with CGO enabled (plugin-capable host).
@@ -65,13 +74,13 @@ COPY --from=cpa-source /CLIProxyAPI /CLIProxyAPI
 COPY go.mod go.sum ./
 # Rewrite the local ../forks/CLIProxyAPI replace (used during dev on the host)
 # to the in-container clone so `go mod download` succeeds inside the sandbox.
-RUN go mod edit -replace github.com/router-for-me/CLIProxyAPI/v7=/CLIProxyAPI
+RUN go mod edit -replace github.com/router-for-me/CLIProxyAPI/v8=/CLIProxyAPI
 RUN --mount=type=cache,target=/go/pkg/mod \
     --mount=type=cache,target=/root/.cache/go-build \
     go mod download
 COPY . .
 # COPY . . overwrites go.mod with the repo copy; re-apply the replace.
-RUN go mod edit -replace github.com/router-for-me/CLIProxyAPI/v7=/CLIProxyAPI
+RUN go mod edit -replace github.com/router-for-me/CLIProxyAPI/v8=/CLIProxyAPI
 ARG VERSION
 RUN --mount=type=cache,target=/go/pkg/mod \
     --mount=type=cache,target=/root/.cache/go-build \
@@ -100,11 +109,13 @@ ENV TZ=Etc/UTC
 RUN ln -sf /usr/share/zoneinfo/${TZ} /etc/localtime && echo "${TZ}" > /etc/timezone
 
 ARG CPA_REF
+ARG CPA_COMMIT
 ARG VERSION
 LABEL org.opencontainers.image.title="cpa-mimicry" \
       org.opencontainers.image.description="CLIProxyAPI (Arkptz fork) with cc-mimicry plugin baked in" \
       org.opencontainers.image.source="https://github.com/Arkptz/cc-mimicry" \
       cc-mimicry.cpa-fork-ref="${CPA_REF}" \
+      cc-mimicry.cpa-fork-commit="${CPA_COMMIT}" \
       cc-mimicry.plugin-version="${VERSION}"
 
 CMD ["./CLIProxyAPI"]

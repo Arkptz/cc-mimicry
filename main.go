@@ -47,7 +47,7 @@ import (
 	"unsafe"
 
 	"github.com/arkptz/cc-mimicry/internal/mimicry"
-	"github.com/router-for-me/CLIProxyAPI/v7/sdk/pluginabi"
+	"github.com/router-for-me/CLIProxyAPI/v8/sdk/pluginabi"
 )
 
 // pluginVersion is injected at build time via -ldflags "-X main.pluginVersion=...".

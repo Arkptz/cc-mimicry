@@ -21,6 +21,10 @@
         { system, ... }:
         let
           pkgs = import inputs.nixpkgs { inherit system; };
+          # Match the aioquic scope used by nixpkgs' mitmproxy application.
+          reconPythonPackages = pkgs.python3Packages.overrideScope (final: _: {
+            aioquic = final.aioquic_1_2;
+          });
         in
         {
           checks.build-check = pkgs.runCommand "build-check" { } ''
@@ -34,7 +38,7 @@
           # Two outputs, not one env: the mitmproxy app and a python carrying the
           # mitmproxy library both ship bin/mitmdump and collide in a buildEnv.
           packages.recon-proxy = pkgs.mitmproxy;
-          packages.recon-python = pkgs.python3.withPackages (ps: [ ps.mitmproxy ]);
+          packages.recon-python = reconPythonPackages.python.withPackages (ps: [ ps.mitmproxy ]);
 
           devShells.default = pkgs.mkShell {
             packages = [

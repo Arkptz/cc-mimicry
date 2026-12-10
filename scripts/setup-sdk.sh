@@ -18,7 +18,7 @@ if [ "${1:-}" = "--force" ]; then
 fi
 
 # Read the replace target straight from go.mod so this script cannot drift from it.
-REPLACE_PATH=$(go mod edit -json | jq -r '.Replace[]? | select(.Old.Path=="github.com/router-for-me/CLIProxyAPI/v7") | .New.Path')
+REPLACE_PATH=$(go mod edit -json | jq -r '.Replace[]? | select(.Old.Path=="github.com/router-for-me/CLIProxyAPI/v8") | .New.Path')
 if [ -z "$REPLACE_PATH" ]; then
   echo "error: no replace directive for the CLIProxyAPI SDK in go.mod" >&2
   exit 1
