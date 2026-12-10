@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.14.1](https://github.com/Arkptz/cc-mimicry/compare/v0.14.0...v0.14.1) (2026-12-10)
+
+### Bug Fixes
+
+* migrate to CLIProxyAPI v8.1.20-plugin3 and pin both image builds to the verified fork commit
+
 ## [0.14.0](https://github.com/Arkptz/cc-mimicry/compare/v0.13.0...v0.14.0) (2026-12-10)
 
 

@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/router-for-me/CLIProxyAPI/v7/sdk/pluginabi"
-	"github.com/router-for-me/CLIProxyAPI/v7/sdk/pluginapi"
+	"github.com/router-for-me/CLIProxyAPI/v8/sdk/pluginabi"
+	"github.com/router-for-me/CLIProxyAPI/v8/sdk/pluginapi"
 )
 
 func TestSetVersion(t *testing.T) {
@@ -42,6 +42,7 @@ func TestHandleRegisterReturnsCapabilities(t *testing.T) {
 			RequestInterceptor       bool `json:"request_interceptor"`
 			ResponseInterceptor      bool `json:"response_interceptor"`
 			StreamChunkInterceptor   bool `json:"response_stream_interceptor"`
+			EgressHeaderInterceptor  bool `json:"egress_header_interceptor"`
 			RequestNormalizer        bool `json:"request_normalizer"`
 			ResponseBeforeTranslator bool `json:"response_before_translator"`
 		} `json:"capabilities"`
@@ -52,8 +53,11 @@ func TestHandleRegisterReturnsCapabilities(t *testing.T) {
 	if reg.Metadata.Name != "cc-mimicry" {
 		t.Fatalf("plugin name = %q", reg.Metadata.Name)
 	}
+	if reg.SchemaVersion != pluginabi.SchemaVersion {
+		t.Fatalf("schema version = %d, want SDK version %d", reg.SchemaVersion, pluginabi.SchemaVersion)
+	}
 	c := reg.Capabilities
-	if !c.RequestInterceptor || !c.ResponseInterceptor || !c.StreamChunkInterceptor || !c.RequestNormalizer || !c.ResponseBeforeTranslator {
+	if !c.RequestInterceptor || !c.ResponseInterceptor || !c.StreamChunkInterceptor || !c.EgressHeaderInterceptor || !c.RequestNormalizer || !c.ResponseBeforeTranslator {
 		t.Fatalf("missing capability flags: %+v", reg.Capabilities)
 	}
 	if len(reg.Metadata.ConfigFields) == 0 {

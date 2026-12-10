@@ -58,7 +58,7 @@ SDK tree in one build, so they cannot drift apart.
 ```bash
 docker run --rm -p 8317:8317 \
   -v "$PWD/config.yaml:/CLIProxyAPI/config.yaml:ro" \
-  ghcr.io/arkptz/cpa-mimicry:0.14.0
+  ghcr.io/arkptz/cpa-mimicry:0.14.1
 ```
 
 <!-- x-release-please-end -->
@@ -152,7 +152,7 @@ the artifact image:
 <!-- x-release-please-start-version -->
 
 ```dockerfile
-COPY --from=ghcr.io/arkptz/cc-mimicry:0.14.0 /plugin/cc-mimicry.so /plugins/linux/amd64/cc-mimicry.so
+COPY --from=ghcr.io/arkptz/cc-mimicry:0.14.1 /plugin/cc-mimicry.so /plugins/linux/amd64/cc-mimicry.so
 ```
 
 <!-- x-release-please-end -->
@@ -261,7 +261,7 @@ identifiers are reported but never auto-changed — those are judgment calls.
 
 The CLIProxyAPI SDK version is centralized in two files:
 
-- `.cpa-version` — the git tag (currently `v7.2.157-plugin3`)
+- `.cpa-version` — the git tag (currently `v8.1.20-plugin3`)
 - `.cpa-commit` — the pinned commit SHA, verified at Docker/CI clone time so a
   moved upstream tag cannot silently swap the SDK baked into the `.so`
 

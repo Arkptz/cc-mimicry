@@ -7,8 +7,8 @@
 #   COPY --from=ghcr.io/arkptz/cc-mimicry:X.Y.Z /plugin/cc-mimicry.so /plugins/linux/amd64/cc-mimicry.so
 
 ARG GO_VERSION=1.26
-ARG CPA_VERSION=v7.2.157-plugin3
-ARG CPA_COMMIT=0bed1c8b2f2b28c9ad2b1e70172bbd3dc042d5bd
+ARG CPA_VERSION=v8.1.20-plugin3
+ARG CPA_COMMIT=1f249ae9f98d98d3f4853e33c2f4d017be803e51
 
 FROM golang:${GO_VERSION}-bookworm AS build
 WORKDIR /src
@@ -33,7 +33,7 @@ RUN git clone --depth 1 --branch "${CPA_VERSION}" \
        fi
 
 COPY go.mod go.sum ./
-RUN go mod edit -replace github.com/router-for-me/CLIProxyAPI/v7=/CLIProxyAPI
+RUN go mod edit -replace github.com/router-for-me/CLIProxyAPI/v8=/CLIProxyAPI
 RUN --mount=type=cache,target=/go/pkg/mod \
     --mount=type=cache,target=/root/.cache/go-build \
     go mod download
@@ -41,7 +41,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
 COPY . .
 # COPY above restores the repo's go.mod, whose replace path (../forks/CLIProxyAPI)
 # does not exist in this image — point it back at the verified clone.
-RUN go mod edit -replace github.com/router-for-me/CLIProxyAPI/v7=/CLIProxyAPI
+RUN go mod edit -replace github.com/router-for-me/CLIProxyAPI/v8=/CLIProxyAPI
 
 ARG VERSION=0.1.0
 RUN --mount=type=cache,target=/go/pkg/mod \
