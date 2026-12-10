@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.14.0](https://github.com/Arkptz/cc-mimicry/compare/v0.13.0...v0.14.0) (2026-12-10)
+
+
+### Features
+
+* retarget fingerprint to 2.1.341 ([5c3a260](https://github.com/Arkptz/cc-mimicry/commit/5c3a260392ca3a85deab67792bd2c5f810f9cbc4))
+
 ## [0.13.0](https://github.com/Arkptz/cc-mimicry/compare/v0.12.1...v0.13.0) (2026-11-26)
 
 
