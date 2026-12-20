@@ -18,6 +18,17 @@ kept current by a nightly drift check against the real binary.
 
 </div>
 
+> [!WARNING]
+> **Archived — superseded by upstream CLIProxyAPI.** Upstream
+> [`router-for-me/CLIProxyAPI`](https://github.com/router-for-me/CLIProxyAPI)
+> (v8.1.30+) now natively implements every feature this plugin provided: `cli`
+> and `sdk-cli` cloak entrypoints, Claude Code CLI device profiles and
+> wire-level header casing/ordering, custom system-prompt prefixes and
+> `<system-reminder>` relocation (`caller-system-as-reminder`), and automatic
+> `mcp__<server>__<tool>` OAuth tool-name aliasing across `/v1/messages` and
+> translated routes. Use stock CLIProxyAPI with its built-in `upstream.claude`
+> cloak instead of this plugin and fork.
+
 ## Why
 
 [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) (CPA) is a
